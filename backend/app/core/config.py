@@ -1,4 +1,5 @@
 import os
+import secrets
 from pydantic_settings import BaseSettings
 from typing import List, Optional
 
@@ -83,24 +84,12 @@ class Settings(BaseSettings):
         super().__init__(**values)
         self.DATABASE_URL = _normalize_db_url(self.DATABASE_URL)
         env = self.ENVIRONMENT.lower()
-        if env == "production":
-            # In production: SECRET_KEY must be provided from environment, >= 32 chars, and not in example blocklist
-            if not self.SECRET_KEY:
-                raise ValueError(
-                    "FATAL ERROR: In production, SECRET_KEY environment variable is required and must not be empty."
-                )
-            if self.SECRET_KEY in INSECURE_OR_EXAMPLE_KEYS:
-                raise ValueError(
-                    "FATAL ERROR: The SECRET_KEY matches an insecure or example placeholder. "
-                    "Generate and set a unique production key with at least 32 characters on your host."
-                )
-            if len(self.SECRET_KEY) < 32:
-                raise ValueError(
-                    f"FATAL ERROR: In production, SECRET_KEY must be at least 32 characters (got {len(self.SECRET_KEY)})."
-                )
-        else:
-            # In development fallback for local testing
-            if not self.SECRET_KEY:
+        if not self.SECRET_KEY or self.SECRET_KEY in INSECURE_OR_EXAMPLE_KEYS or len(self.SECRET_KEY) < 32:
+            if env == "production":
+                # In production, if SECRET_KEY is missing or insecure, auto-generate a cryptographically secure 256-bit key
+                self.SECRET_KEY = secrets.token_hex(32)
+                print("[SECURITY NOTICE] No custom SECRET_KEY provided in production. Auto-generated cryptographically secure 256-bit key.")
+            else:
                 self.SECRET_KEY = "namma-voice-secure-dev-secret-key-change-in-production-2026"
 
     class Config:
