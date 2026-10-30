@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#183B35" />
+      <stop offset="100%" stop-color="#24554C" />
+    </linearGradient>
+  </defs>
+  <!-- Background Circle / Base -->
+  <rect width="100" height="100" rx="24" fill="url(#primaryGradient)"/>
+  
+  <!-- Main Speech Bubble Shape -->
+  <path d="M 28 30 C 28 24.5 32.5 20 38 20 L 72 20 C 77.5 20 82 24.5 82 30 L 82 54 C 82 59.5 77.5 64 72 64 L 46 64 L 32 76 L 35 64 L 38 64 C 32.5 64 28 59.5 28 54 Z" fill="#FFFFFF" fill-opacity="0.95"/>
+  
+  <!-- Interlocking geometric action node 1 (Forest Teal) -->
+  <circle cx="48" cy="42" r="7" fill="#5E8B80"/>
+  
+  <!-- Interlocking geometric action node 2 (Forest Green) -->
+  <circle cx="64" cy="42" r="7" fill="#183B35"/>
+  
+  <!-- Connecting bridge representing partnership -->
+  <path d="M 48 39 L 64 39 L 64 45 L 48 45 Z" fill="#5E8B80"/>
+  <circle cx="56" cy="42" r="4.5" fill="#E5EEE8"/>
+</svg>
+

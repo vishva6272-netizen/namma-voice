@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: namma_voice_app
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - DEBUG=False
+      - SECRET_KEY=namma_voice_production_super_secret_key_change_me_2026_secure
+      - DATABASE_URL=postgresql+psycopg2://namma_user:namma_secure_password@db:5432/namma_voice_db
+      - ALLOWED_ORIGINS=http://localhost:8000,http://127.0.0.1:8000
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads_data:/app/backend/uploads
+
+  db:
+    image: postgres:15-alpine
+    container_name: namma_voice_db
+    restart: always
+    environment:
+      POSTGRES_USER: namma_user
+      POSTGRES_PASSWORD: namma_secure_password
+      POSTGRES_DB: namma_voice_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U namma_user -d namma_voice_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  uploads_data:
+
